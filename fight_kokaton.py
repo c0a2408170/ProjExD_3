@@ -142,6 +142,10 @@ class Bomb:
 
 
 class Score:
+    """
+    Scoreを表記させるクラス
+    爆弾とビームが衝突するたびに加算したスコアをupdateして表記する
+    """
     def __init__(self):
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         self.color = (0, 0, 255)
@@ -153,6 +157,18 @@ class Score:
     def update(self, screen: pg.Surface):
         img = self.fonto.render(f"スコア：{self.count}", True, self.color)
         screen.blit(img, self.rct)
+
+
+class Explosion:
+    def __init__(self):
+        self.ims = []
+        im = pg.image.load("fig/explosion.gif")
+        self.ims.append(im)
+        im2 = pg.transform.flip(im, True, True)
+        self.ims.append(im2)
+        self.rct = self.ims[0].get_rect()
+        self.rct.center = center
+
         
 
 
