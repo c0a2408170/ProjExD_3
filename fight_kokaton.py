@@ -176,7 +176,7 @@ def main():
         bird.update(key_lst, screen)
         if beam is not None:  # ビームが存在していたら
             beam.update(screen)   
-        if bomb is not None:  # 爆弾が存在していたら
+        if bomb is not None:  
             bomb.update(screen)
         pg.display.update()
         tmr += 1
